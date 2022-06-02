@@ -19,8 +19,8 @@ The steps below describe the process for rotating keys:
 
 * TODO: should we back up the existing Vault entry prior to overwriting it, so we don't lose the old key?
 * Add the new `.json` key file (that you just downloaded) to `Vault` (e.g. `vault write secret/dsde/firecloud/prod/import-service/<sa-name>.json @/Users/<your username>/Downloads/<new sa file name>.json`).
-** `deployer`: `vault write secret/dsde/firecloud/prod/import-service/deployer.json @~/Downloads/deployer.json`
-** `import-service`: `vault write secret/dsde/firecloud/prod/import-service/import-service-account.json @~/Downloads/import-service.json`
+  * `deployer`: `vault write secret/dsde/firecloud/prod/import-service/deployer.json @~/Downloads/deployer.json`
+  * `import-service`: `vault write secret/dsde/firecloud/prod/import-service/import-service-account.json @~/Downloads/import-service.json`
 
 ## Smoke test
 * To verify the new `deployer` key, manually trigger a deployment of Import Service to production by running the `import-service-manual-deploy` job in prod Jenkins. If the deployment succeeds, the `deployer` key rotation worked.
