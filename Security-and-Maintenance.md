@@ -17,15 +17,24 @@ The steps below describe the process for rotating keys:
 
 ## Update Vault with the new key
 
-* TODO: should we back up the existing Vault entry prior to overwriting it, so we don't lose the old key?
-* Add the new `.json` key file (that you just downloaded) to `Vault` (e.g. `vault write secret/dsde/firecloud/prod/import-service/<sa-name>.json @/Users/<your username>/Downloads/<new sa file name>.json`).
-  * `deployer`: `vault write secret/dsde/firecloud/prod/import-service/deployer.json @~/Downloads/deployer.json`
-  * `import-service`: `vault write secret/dsde/firecloud/prod/import-service/import-service-account.json @~/Downloads/import-service.json`
+* back up the existing Vault entry prior to overwriting it, by saving it to your local system: `vault read -field=data secret/dsde/firecloud/prod/import-service/deployer.json > ~/temp/deployer-backup.json`
+* Add the new `.json` key file (that you just downloaded from Cloud Console) to Vault: `vault write secret/dsde/firecloud/prod/import-service/deployer.json @/Users/<your-username>/Downloads/<downloaded-file>.json`).
+  * `deployer`: `vault write secret/dsde/firecloud/prod/import-service/deployer.json @/Downloads/deployer.json`
+  * `import-service`: `vault write secret/dsde/firecloud/prod/import-service/import-service-account.json @/Downloads/import-service.json`
 
 
 ## Disable the old deployment key
+_It is safer to disable the old key and smoke test instead of deleting the old key immediately. Disabling a key is reversible; deleting a key is not._
 
-* Now you can disable the old key(s). It's not possible to disable a SA key on the GCP console. You will need to use `gcloud` on your local system (e.g. `Terminal` on MacOS). After making sure you're authenticated with your `@firecloud.org` account on your local system, run `gcloud iam service-accounts keys disable <service_account_key_name> --iam-account=<sa_name> --project terra-importservice-prod`. Substitute into that command, the key obtained from `Key` column on the GCP console page listing keys for the target service account. More details on disabling service account keys can be found [here](https://cloud.google.com/iam/docs/creating-managing-service-account-keys#disabling). Verify on the GCP console page that the key's `Status` is now `Disabled` (as opposed to `Active`).
+It is not possible to disable a SA key on the GCP console. You will need to use `gcloud` on your local system (e.g. `Terminal` on MacOS).
+
+* Make sure you're authenticated with your `@firecloud.org` account on your local system via `gcloud auth`
+* Run `gcloud iam service-accounts keys disable <key_id> --iam-account=<sa_name> --project=terra-importservice-prod`
+  * `<sa_name>` is the full email address of the service account, e.g. `deployer@terra-importservice-prod.iam.gserviceaccount.com`
+  * `<key_id>` is the private key id, which can be obtained from `Key` column on the GCP console page listing keys for the target service account.
+* Verify on the GCP console page that the key's `Status` is now `Disabled` (as opposed to `Active`).
+
+More details on disabling service account keys can be found [here](https://cloud.google.com/iam/docs/creating-managing-service-account-keys#disabling). 
 
 ## Smoke test
 * To verify the new `deployer` key, manually trigger a deployment of Import Service to production by running the `import-service-manual-deploy` job in prod Jenkins. If the deployment succeeds, the `deployer` key rotation worked.
