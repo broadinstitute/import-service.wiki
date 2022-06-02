@@ -33,7 +33,7 @@ The steps below describe the process for rotating keys:
 
 ## Prepare for the next rotation
 
-* Set a Slack reminder on `#dsp-analysis-journeys` channel for the next rotation by typing something like `/remind :alert_red_light: Reminder to rotate the service account key for Import Service by following these (https://github.com/DataBiosphere/terra-ui/wiki/Security-and-Maintenance#service-account-key-rotation) instructions in 85 days`.
+* Set a Slack reminder on `#dsp-analysis-journeys` channel for the next rotation by typing something like `/remind :alert_red_light: Reminder to rotate the service account key for Import Service by following these (https://github.com/broadinstitute/import-service/wiki/Security-and-Maintenance) instructions in 85 days`.
 
 
 
