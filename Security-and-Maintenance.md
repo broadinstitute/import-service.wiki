@@ -27,8 +27,10 @@ _It is safer to disable the old key and smoke test instead of deleting the old k
 It is not possible to disable a SA key on the GCP console. You will need to use `gcloud` on your local system (e.g. `Terminal` on MacOS).
 
 * Make sure you're authenticated with your `@firecloud.org` account on your local system via `gcloud auth`
+  * `gcloud auth list` shows who you are currently logged in as; look for the asterisk
+  * `gcloud auth login <email>` will log you in as the account <email>
 * Run `gcloud iam service-accounts keys disable <key_id> --iam-account=deployer@terra-importservice-prod.iam.gserviceaccount.com --project=terra-importservice-prod`
-  * `<key_id>` is the private key id, which can be obtained from `Key` column on the GCP console page listing keys for the target service account.
+  * `<key_id>` is the private key id, which can be obtained from `Key` column on the GCP console page listing keys for the deployer service account.
 * Verify on the GCP console page that the key's `Status` is now `Disabled` (as opposed to `Active`).
 
 More details on disabling service account keys can be found [here](https://cloud.google.com/iam/docs/creating-managing-service-account-keys#disabling). 
@@ -36,13 +38,15 @@ More details on disabling service account keys can be found [here](https://cloud
 ## Smoke test
 * To verify the new `deployer` key, manually trigger a deployment of Import Service to production by running the `import-service-manual-deploy` job in prod Jenkins. If the deployment succeeds, the `deployer` key rotation worked.
   * Clicking "Rebuild" on the last-successful Jenkins deploy job will re-deploy the same code that is currently in production; this is a simple route to smoke-testing deploys.
+  * Since this deployed a new GAE version of Import Service, also smoke test Terra prod by uploading a large/async TSV and seeing it succeed.
 
 ## Delete old key from GCP
 * Assuming smoke tests passed, you can now safely delete the old key using the trash can icon in the Cloud Console UI.
+  * This can be done anytime, as disabled keys are safe; however, don't forget to eventually delete!
 
 ## Delete local copies of key
 _Keeping local copies of SA keys on your system is a security hazard; don't do it._
-* Now that you are done with the locally-downloaded new-key .json file, and its contents are stored securely in Vault, delete your local .json file. 
+* Now that you are done with the locally-downloaded new-key .json file, and its contents are stored securely in Vault, delete your local new-key .json file. 
 * Also delete the locally-downloaded backup of the old key for good measure.
 
 ## Prepare for the next rotation
