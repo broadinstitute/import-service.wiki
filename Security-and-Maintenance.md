@@ -24,7 +24,7 @@ Run `atlantis apply` in your PR against the import-service projects. This will p
 
 ## Prepare for the next rotation
 
-* Set a Slack reminder on `#dsp-analysis-journeys` channel for the next rotation by typing something like `/remind #dsp-analysis-journeys :alert_red_light: Reminder to rotate the service account key for Import Service by following these (https://github.com/broadinstitute/import-service/wiki/Security-and-Maintenance) instructions in 76 days`.
+* Set a Slack reminder on `#dsp-analysis-journeys` channel for the next rotation by typing something like `/remind #dsp-analysis-journeys :alert_red_light: Reminder to rotate the service account key for Import Service by following [these instructions](https://github.com/broadinstitute/import-service/wiki/Security-and-Maintenance) in 76 days`.
 
 
 
