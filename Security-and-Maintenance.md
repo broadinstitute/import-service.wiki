@@ -16,11 +16,19 @@ Run `atlantis plan` in your PR against the import-service projects. The plan out
 
 Run `atlantis apply` in your PR against the import-service projects. This will perform the key rotation and save the new key to Vault.
 
+Merge the PR. Make sure you have run `atlantis apply` _*before*_ merging the PR.
+
 
 ## Smoke test
+* To verify the key was rotated, visit the [IAM & Admin > Service Accounts](https://console.cloud.google.com/iam-admin/serviceaccounts?project=terra-importservice-prod) page for `terra-importservice-prod` in Google Cloud Console.
+  * Click on the `deployer@terra-importservice-prod.iam.gserviceaccount.com` service account, then the "KEYS" tab.
+  * There should be one key listed, and its _Key creation date_ should be today.
+![Screenshot 3-30-2023 at 09 14 AM](https://user-images.githubusercontent.com/6041577/228847642-fcd2f95d-b013-4400-94c8-2fb279993279.png)
+
+
 * To verify the new `deployer` key, manually trigger a deployment of Import Service to production by running the `import-service-manual-deploy` job in prod Jenkins. If the deployment succeeds, the `deployer` key rotation worked.
   * Clicking "Rebuild" on the last-successful Jenkins deploy job will re-deploy the same code that is currently in production; this is a simple route to smoke-testing deploys.
-  * Since this deployed a new GAE version of Import Service, also smoke test Terra prod by uploading a large/async TSV and seeing it succeed.
+  * Since this deployed a new GAE version of Import Service, also smoke test Terra prod by uploading a large/async TSV and seeing it succeed. The `deployer` key is not involved at all in runtime operation of Import Service; however, we need to verify that the act of redeploying/restarting did not break anything.
 
 ## Prepare for the next rotation
 
