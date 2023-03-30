@@ -14,6 +14,8 @@ Create a new PR in https://github.com/broadinstitute/terraform-ap-deployments ta
 
 Run `atlantis plan` in your PR against the import-service projects. The plan output should show that Terraform will rotate the key for the `deployer` SA.
 
+Have someone approve your PR so that it is mergable before running `atlantis apply`.
+
 Run `atlantis apply` in your PR against the import-service projects. This will perform the key rotation and save the new key to Vault.
 
 Merge the PR. Make sure you have run `atlantis apply` _*before*_ merging the PR.
