@@ -9,7 +9,7 @@ You should do these steps anywhere between 75 and 90 days since the key was last
 ## Rotate via Terraform
 
 Create a new PR in https://github.com/broadinstitute/terraform-ap-deployments targeting import service. You can do this by:
-* changing something trivial and inconsequential in the import-service/ Terraform code, such as [this description](yulialovesterra@gmail.com), _or_
+* changing something trivial and inconsequential in the import-service/ Terraform code, such as [this description](https://github.com/broadinstitute/terraform-ap-deployments/blob/c6fdb35c112324a90ede5e6fc204989aa479d4e5/import-service/main.tf#L42), _or_
 * explicitly telling `atlantis plan` which Terraform project to look at, using the `-p` flag (see https://www.runatlantis.io/docs/using-atlantis.html#options)
 
 Run `atlantis plan` in your PR against the import-service projects. The plan output should show that Terraform will rotate the key for the `deployer` SA.
